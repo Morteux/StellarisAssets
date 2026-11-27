@@ -1,0 +1,408 @@
+{
+ "generator": "tools/extract/export_assets.py",
+ "rulesetId": "stellaris-pc-4.6.0",
+ "gameVersion": "Corona Borealis v4.6.0 (3d1a)",
+ "categories": {
+  "achievements": {
+   "textures": 401,
+   "files": 401,
+   "bytes": 2799271
+  },
+  "advisor_vo": {
+   "textures": 10,
+   "files": 10,
+   "bytes": 19097
+  },
+  "agenda_icons": {
+   "textures": 73,
+   "files": 73,
+   "bytes": 157039
+  },
+  "alerts": {
+   "textures": 18,
+   "files": 71,
+   "bytes": 77893
+  },
+  "army_attachments": {
+   "textures": 7,
+   "files": 7,
+   "bytes": 21788
+  },
+  "ascension_perks": {
+   "textures": 55,
+   "files": 55,
+   "bytes": 383400
+  },
+  "astral_actions": {
+   "textures": 13,
+   "files": 13,
+   "bytes": 544058
+  },
+  "astral_rifts": {
+   "textures": 4,
+   "files": 4,
+   "bytes": 6951
+  },
+  "auras": {
+   "textures": 18,
+   "files": 18,
+   "bytes": 640246
+  },
+  "authorities": {
+   "textures": 145,
+   "files": 145,
+   "bytes": 456768
+  },
+  "buildings": {
+   "textures": 499,
+   "files": 499,
+   "bytes": 4482166
+  },
+  "civics": {
+   "textures": 286,
+   "files": 280,
+   "bytes": 642532
+  },
+  "combat_stats": {
+   "textures": 13,
+   "files": 13,
+   "bytes": 67127
+  },
+  "common": {
+   "textures": 1,
+   "files": 1,
+   "bytes": 515
+  },
+  "concepts": {
+   "textures": 50,
+   "files": 50,
+   "bytes": 120329
+  },
+  "contracts": {
+   "textures": 18,
+   "files": 18,
+   "bytes": 61733
+  },
+  "crisis": {
+   "textures": 148,
+   "files": 294,
+   "bytes": 1478909
+  },
+  "decisions": {
+   "textures": 98,
+   "files": 98,
+   "bytes": 473999
+  },
+  "diplomacy": {
+   "textures": 108,
+   "files": 112,
+   "bytes": 237886
+  },
+  "diplomatic_stances": {
+   "textures": 12,
+   "files": 12,
+   "bytes": 44220
+  },
+  "districs": {
+   "textures": 281,
+   "files": 405,
+   "bytes": 969178
+  },
+  "districts_specialization": {
+   "textures": 54,
+   "files": 54,
+   "bytes": 360002
+  },
+  "dlc": {
+   "textures": 113,
+   "files": 169,
+   "bytes": 685737
+  },
+  "dlc_thumbnails": {
+   "textures": 33,
+   "files": 33,
+   "bytes": 2911518
+  },
+  "ethics": {
+   "textures": 30,
+   "files": 30,
+   "bytes": 55726
+  },
+  "event_pictures": {
+   "textures": 662,
+   "files": 662,
+   "bytes": 74623356
+  },
+  "factions": {
+   "textures": 48,
+   "files": 48,
+   "bytes": 211486
+  },
+  "federation": {
+   "textures": 73,
+   "files": 73,
+   "bytes": 210988
+  },
+  "flags": {
+   "textures": 1259,
+   "files": 1259,
+   "bytes": 15231298
+  },
+  "focus": {
+   "textures": 2,
+   "files": 10,
+   "bytes": 9957
+  },
+  "galactic_focus": {
+   "textures": 13,
+   "files": 13,
+   "bytes": 50540
+  },
+  "governments": {
+   "textures": 4,
+   "files": 4,
+   "bytes": 6028
+  },
+  "icons": {
+   "textures": 239,
+   "files": 1026,
+   "bytes": 1802440
+  },
+  "interface": {
+   "textures": 2680,
+   "files": 4306,
+   "bytes": 72590153
+  },
+  "jobs": {
+   "textures": 260,
+   "files": 258,
+   "bytes": 569296
+  },
+  "key_icons": {
+   "textures": 72,
+   "files": 72,
+   "bytes": 46625
+  },
+  "leaders": {
+   "textures": 40,
+   "files": 59,
+   "bytes": 109443
+  },
+  "loading_screens": {
+   "textures": 21,
+   "files": 21,
+   "bytes": 45472478
+  },
+  "megastructure_modules": {
+   "textures": 9,
+   "files": 9,
+   "bytes": 63934
+  },
+  "megastructures": {
+   "textures": 75,
+   "files": 107,
+   "bytes": 227002
+  },
+  "message": {
+   "textures": 282,
+   "files": 283,
+   "bytes": 593220
+  },
+  "modifiers": {
+   "textures": 1458,
+   "files": 1285,
+   "bytes": 2199398
+  },
+  "modules": {
+   "textures": 176,
+   "files": 178,
+   "bytes": 1115689
+  },
+  "mutations": {
+   "textures": 121,
+   "files": 121,
+   "bytes": 704918
+  },
+  "origin_icons": {
+   "textures": 78,
+   "files": 76,
+   "bytes": 266152
+  },
+  "patrons": {
+   "textures": 300,
+   "files": 372,
+   "bytes": 11519760
+  },
+  "planet_modifiers": {
+   "textures": 218,
+   "files": 224,
+   "bytes": 1419278
+  },
+  "planetary_features": {
+   "textures": 188,
+   "files": 186,
+   "bytes": 3892328
+  },
+  "planets": {
+   "textures": 76,
+   "files": 76,
+   "bytes": 1192618
+  },
+  "pop_categories": {
+   "textures": 39,
+   "files": 32,
+   "bytes": 53331
+  },
+  "portraits": {
+   "textures": 587,
+   "files": 587,
+   "bytes": 109193798
+  },
+  "relics": {
+   "textures": 136,
+   "files": 136,
+   "bytes": 3594394
+  },
+  "resolutions": {
+   "textures": 107,
+   "files": 107,
+   "bytes": 501173
+  },
+  "resources": {
+   "textures": 155,
+   "files": 178,
+   "bytes": 218317
+  },
+  "ship_categories": {
+   "textures": 5,
+   "files": 64,
+   "bytes": 193666
+  },
+  "ship_components": {
+   "textures": 383,
+   "files": 465,
+   "bytes": 2347116
+  },
+  "ship_stats": {
+   "textures": 26,
+   "files": 26,
+   "bytes": 23434
+  },
+  "situation_log": {
+   "textures": 140,
+   "files": 155,
+   "bytes": 159678
+  },
+  "species_traits": {
+   "textures": 833,
+   "files": 833,
+   "bytes": 937779
+  },
+  "specimens": {
+   "textures": 260,
+   "files": 260,
+   "bytes": 4013913
+  },
+  "technologies": {
+   "textures": 997,
+   "files": 974,
+   "bytes": 6009582
+  },
+  "tenets": {
+   "textures": 96,
+   "files": 96,
+   "bytes": 836543
+  },
+  "text_icons": {
+   "textures": 214,
+   "files": 273,
+   "bytes": 229470
+  },
+  "toasts": {
+   "textures": 32,
+   "files": 32,
+   "bytes": 65764
+  },
+  "trade_icons": {
+   "textures": 23,
+   "files": 23,
+   "bytes": 53895
+  },
+  "trade_route_icons": {
+   "textures": 3,
+   "files": 6,
+   "bytes": 7030
+  },
+  "traditions": {
+   "textures": 209,
+   "files": 209,
+   "bytes": 979389
+  },
+  "wallpapers": {
+   "textures": 8,
+   "files": 8,
+   "bytes": 15347430
+  },
+  "zones": {
+   "textures": 4,
+   "files": 4,
+   "bytes": 20427
+  }
+ },
+ "warnings": {
+  "crisis": [
+   "gfx/interface/icons/crisis/Cosmogenesis_Lvl1_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_Lvl1_btn_small.dds: width 75 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_Lvl2_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_Lvl2_btn_small.dds: width 75 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_Lvl4_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_Lvl4_btn_small.dds: width 75 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_Lvl5_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_Lvl5_btn_small.dds: width 75 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_lvl3_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Cosmogenesis_lvl3_btn_small.dds: width 75 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Crisis_Hyperthermia_Lvl1_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Crisis_Hyperthermia_Lvl2_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Crisis_Hyperthermia_Lvl3_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Crisis_Hyperthermia_Lvl4_btn.dds: width 107 is not a multiple of its 2 frames",
+   "gfx/interface/icons/crisis/Crisis_Hyperthermia_Lvl5_btn.dds: width 107 is not a multiple of its 2 frames"
+  ],
+  "icons": [
+   "gfx/interface/icons/ship_icons_snare.dds: width 259 is not a multiple of its 8 frames"
+  ],
+  "interface": [
+   "gfx/interface/additional_content/ship_preview/arrow_left.dds: width 43 is not a multiple of its 3 frames",
+   "gfx/interface/additional_content/ship_preview/arrow_right.dds: width 43 is not a multiple of its 3 frames",
+   "gfx/interface/buttons/filter_tab_inactive.dds: width 544 is not a multiple of its 3 frames",
+   "gfx/interface/buttons/tab_2_inactive.dds: width 544 is not a multiple of its 3 frames",
+   "gfx/interface/espionage/operationButton_chapterInProgress_3_bg.dds: width 47 is not a multiple of its 3 frames",
+   "gfx/interface/espionage/operationButton_chapterInProgress_3_filled.dds: width 47 is not a multiple of its 3 frames",
+   "gfx/interface/ideologies/tenet_numbers.dds: width 731 is not a multiple of its 8 frames",
+   "gfx/interface/main/paused_bar_glow.dds: cannot be read (cannot identify image file 'D:/Program Files (x86)/Steam/steamapps/common/Stellaris/gfx/interface/main/paused_bar_glow.dds')"
+  ],
+  "species_traits": [
+   "gfx/interface/icons/traits/all_negative.dds: cannot be read (cannot identify image file 'D:/Program Files (x86)/Steam/steamapps/common/Stellaris/gfx/interface/icons/traits/all_negative.dds')",
+   "gfx/interface/icons/traits/random_negative.dds: cannot be read (cannot identify image file 'D:/Program Files (x86)/Steam/steamapps/common/Stellaris/gfx/interface/icons/traits/random_negative.dds')"
+  ],
+  "sprites": [
+   "texture of a sprite not in the game files: gfx/interface/buttons/on_off_indicator.tga",
+   "texture of a sprite not in the game files: gfx/interface/buttons/scrollbar_leftbutton.tga",
+   "texture of a sprite not in the game files: gfx/interface/buttons/scrollbar_rightbutton.tga",
+   "texture of a sprite not in the game files: gfx/interface/buttons/standard_button_626_24.dds",
+   "texture of a sprite not in the game files: gfx/interface/intel/intel_icon_keyrelationship.dds",
+   "texture of a sprite not in the game files: gfx/interface/ship_designer/ship_designer_black_fade_lower.tga",
+   "texture of a sprite not in the game files: gfx/interface/ship_designer/ship_designer_black_fade_upper.tga",
+   "texture of a sprite not in the game files: gfx/interface/ship_designer/ship_designer_rename_box.tga",
+   "texture of a sprite not in the game files: gfx/interface/ship_designer/ship_designer_special_slots.tga",
+   "texture of a sprite not in the game files: gfx/interface/ship_designer/ship_designer_values_bg.tga",
+   "texture of a sprite not in the game files: gfx/interface/sliders/ncp_scroll_bg.tga",
+   "texture of a sprite not in the game files: gfx/interface/sliders/ncp_scroll_down.tga",
+   "texture of a sprite not in the game files: gfx/interface/sliders/ncp_scroll_up.tga",
+   "texture of a sprite not in the game files: gfx/interface/tiles/black_bg_tile.tga",
+   "texture of a sprite not in the game files: gfx/interface/tiles/invisible.tga"
+  ],
+  "text_icons": [
+   "gfx/interface/icons/text_icons/ship_category_space_amoeba_rarity.dds: width 129 is not a multiple of its 8 frames"
+  ]
+ }
+}
