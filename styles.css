@@ -52,6 +52,11 @@ select { height: 36px; padding: 0 9px; border: 1px solid var(--border); border-r
 .asset-info { padding: 9px 10px 10px; }
 .asset-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .asset-path { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+.asset-file, .asset-key { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+.asset-key { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--accent); }
+.show-more { display: block; margin: 24px auto 0; padding: 9px 16px; font-size: 13px; }
+.show-more[hidden] { display: none; }
+.lightbox-details { color: var(--muted); font-size: 12px; word-break: break-word; }
 .asset-actions { display: flex; gap: 6px; margin-top: 9px; }
 .button { border: 1px solid var(--border); background: var(--panel-2); color: var(--muted); border-radius: 6px; padding: 5px 8px; font-size: 11px; cursor: pointer; }
 .button:hover { color: var(--text); border-color: #3c4658; }
