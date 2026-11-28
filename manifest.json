@@ -60,8 +60,8 @@
   },
   "civics": {
    "textures": 286,
-   "files": 280,
-   "bytes": 642532
+   "files": 284,
+   "bytes": 994968
   },
   "combat_stats": {
    "textures": 13,
@@ -126,7 +126,7 @@
   "ethics": {
    "textures": 30,
    "files": 30,
-   "bytes": 55726
+   "bytes": 67335
   },
   "event_pictures": {
    "textures": 662,
@@ -175,8 +175,8 @@
   },
   "jobs": {
    "textures": 260,
-   "files": 258,
-   "bytes": 569296
+   "files": 259,
+   "bytes": 571598
   },
   "key_icons": {
    "textures": 72,
@@ -201,7 +201,7 @@
   "megastructures": {
    "textures": 75,
    "files": 107,
-   "bytes": 227002
+   "bytes": 500649
   },
   "message": {
    "textures": 282,
@@ -280,8 +280,8 @@
   },
   "ship_components": {
    "textures": 383,
-   "files": 465,
-   "bytes": 2347116
+   "files": 463,
+   "bytes": 2336608
   },
   "ship_stats": {
    "textures": 26,
@@ -296,7 +296,7 @@
   "species_traits": {
    "textures": 833,
    "files": 833,
-   "bytes": 937779
+   "bytes": 943499
   },
   "specimens": {
    "textures": 260,
@@ -306,7 +306,7 @@
   "technologies": {
    "textures": 997,
    "files": 974,
-   "bytes": 6012332
+   "bytes": 6016723
   },
   "tenets": {
    "textures": 96,
