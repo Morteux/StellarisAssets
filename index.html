@@ -47,13 +47,20 @@
                         <option value="game-name">Game name</option>
                         <option value="folder">Folder</option>
                     </select>
+                    <select id="page-size" aria-label="Items per page">
+                        <option value="10">10 per page</option>
+                        <option value="30">30 per page</option>
+                        <option value="50">50 per page</option>
+                        <option value="100">100 per page</option>
+                    </select>
                     <button id="tree-button" class="button tree-button" type="button" disabled>File tree</button>
                 </div>
             </div>
 
+            <nav id="pager-top" class="pager" aria-label="Pages" hidden></nav>
             <div id="status" class="status">Loading asset index…</div>
             <div id="asset-groups" class="asset-groups"></div>
-            <button id="show-more" class="button show-more" type="button" hidden>Show more</button>
+            <nav id="pager-bottom" class="pager pager-bottom" aria-label="Pages" hidden></nav>
         </section>
     </main>
 

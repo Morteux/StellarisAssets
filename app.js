@@ -5,10 +5,49 @@ const BRANCH = 'main';
 const INDEX_URL = 'index.json';
 const API_URL = `https://api.github.com/repos/${REPOSITORY}/git/trees/${BRANCH}?recursive=1`;
 const IMAGE_EXTENSIONS = /\.(png|jpe?g|gif|webp|avif|svg)$/i;
-const PAGE_SIZE = 240;
+// Pagination: only the cards of the current page are in the DOM, so only their images are requested.
+const PAGE_SIZES = [10, 30, 50, 100];
+const DEFAULT_PAGE_SIZE = 30;
+const PAGE_SIZE_KEY = 'stellarisAssets.pageSize';
 
-const state = { assets: [], folder: '', query: '', sort: 'name', shown: PAGE_SIZE, meta: null };
+const state = { assets: [], folder: '', query: '', sort: 'name', page: 1, size: DEFAULT_PAGE_SIZE, meta: null };
 const $ = (s) => document.querySelector(s);
+
+function validSize(value) {
+  const n = Number(value);
+  return PAGE_SIZES.includes(n) ? n : 0;
+}
+
+function storedSize() {
+  try { return validSize(localStorage.getItem(PAGE_SIZE_KEY)); } catch { return 0; }
+}
+
+function storeSize(size) {
+  try { localStorage.setItem(PAGE_SIZE_KEY, String(size)); } catch { /* private mode: the URL still keeps it */ }
+}
+
+/** Folder, search, page and page size in the address bar (replaceState: no history entry per keystroke). */
+function syncUrl() {
+  const params = new URLSearchParams(location.search);
+  const set = (key, value) => { if (value) params.set(key, value); else params.delete(key); };
+  set('folder', state.folder);
+  set('q', state.query.trim());
+  set('page', state.page > 1 ? state.page : '');
+  set('size', state.size);
+  const search = params.toString();
+  history.replaceState(null, '', location.pathname + (search ? `?${search}` : '') + location.hash);
+}
+
+/** Any change of the filter goes back to page 1. */
+function resetPage() {
+  state.page = 1;
+}
+
+function goToPage(page) {
+  state.page = page;
+  renderAssets();
+  $('.content').scrollIntoView({ block: 'start' });
+}
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c]));
@@ -51,7 +90,7 @@ function renderFolders() {
   }).join('');
   $('#folders').querySelectorAll('.folder-button').forEach(btn => btn.addEventListener('click', () => {
     state.folder = btn.dataset.folder;
-    state.shown = PAGE_SIZE;
+    resetPage();
     renderFolders();
     renderAssets();
   }));
@@ -166,7 +205,7 @@ function card(asset) {
   const title = asset.name || file;
   const key = asset.sprites[0] || '';
   return `<article class="asset-card" data-file="${escapeHtml(asset.path)}">
-    <button class="thumb-button" type="button" data-preview="${escapeHtml(asset.path)}" aria-label="Preview ${escapeHtml(title)}"><img class="thumb" loading="lazy" decoding="async" src="${url}" alt="${escapeHtml(title)}"></button>
+    <button class="thumb-button" type="button" data-preview="${escapeHtml(asset.path)}" aria-label="Preview ${escapeHtml(title)}"><img class="thumb" decoding="async" src="${url}" alt="${escapeHtml(title)}"></button>
     <div class="asset-info">
       <div class="asset-name" title="${escapeHtml(title)}">${escapeHtml(title)}</div>
       ${asset.name ? `<div class="asset-file" title="${escapeHtml(file)}">${escapeHtml(file)}</div>` : ''}
@@ -180,10 +219,35 @@ function card(asset) {
   </article>`;
 }
 
+function pagerHtml(page, pages) {
+  const nav = (target, label, text) =>
+    `<button class="button" type="button" data-page="${target}" aria-label="${label}" ${target === page || target < 1 || target > pages ? 'disabled' : ''}>${text}</button>`;
+  return nav(1, 'First page', '«') + nav(page - 1, 'Previous page', '‹ Prev')
+    + `<label class="pager-label">Page <input class="pager-input" type="number" min="1" max="${pages}" value="${page}" aria-label="Page number"> of <span class="pager-total">${pages.toLocaleString()}</span></label>`
+    + nav(page + 1, 'Next page', 'Next ›') + nav(pages, 'Last page', '»');
+}
+
+function renderPagers(page, pages) {
+  for (const pager of [$('#pager-top'), $('#pager-bottom')]) {
+    pager.hidden = pages <= 1;
+    pager.innerHTML = pages > 1 ? pagerHtml(page, pages) : '';
+    pager.querySelectorAll('[data-page]').forEach(btn => btn.addEventListener('click', () => goToPage(Number(btn.dataset.page))));
+    const input = pager.querySelector('.pager-input');
+    if (input) input.addEventListener('change', () => {
+      const n = Math.round(Number(input.value));
+      goToPage(Number.isFinite(n) ? Math.min(Math.max(n, 1), pages) : page);
+    });
+  }
+}
+
 function renderAssets() {
   const assets = filteredAssets();
-  const visible = assets.slice(0, state.shown);
-  $('#result-count').textContent = `${assets.length.toLocaleString()} asset${assets.length === 1 ? '' : 's'}`;
+  const pages = Math.max(1, Math.ceil(assets.length / state.size));
+  state.page = Math.min(Math.max(Math.floor(state.page) || 1, 1), pages);
+  const start = (state.page - 1) * state.size;
+  const visible = assets.slice(start, start + state.size);
+  const range = assets.length ? ` · ${(start + 1).toLocaleString()}–${(start + visible.length).toLocaleString()}` : '';
+  $('#result-count').textContent = `${assets.length.toLocaleString()} asset${assets.length === 1 ? '' : 's'}${range}`;
   $('#status').style.display = assets.length ? 'none' : 'block';
   $('#status').textContent = state.query ? 'No matching assets.' : 'No assets in this folder.';
 
@@ -198,9 +262,8 @@ function renderAssets() {
       <div class="group-header"><h2>${escapeHtml(folder)}</h2><span>${items.length}</span></div>
       <div class="asset-grid">${items.map(card).join('')}</div>
     </section>`).join('');
-  const more = $('#show-more');
-  more.hidden = assets.length <= visible.length;
-  more.textContent = `Show more (${(assets.length - visible.length).toLocaleString()} left)`;
+  renderPagers(state.page, pages);
+  syncUrl();
   $('#asset-groups').querySelectorAll('[data-preview]').forEach(el => el.addEventListener('click', () => {
     const asset = state.assets.find(a => a.path === el.dataset.preview);
     if (asset) openLightbox(asset);
@@ -227,7 +290,11 @@ async function init() {
   const params = new URLSearchParams(location.search);
   state.query = params.get('q') || '';
   state.folder = params.get('folder') || '';
+  state.page = Math.max(1, Math.floor(Number(params.get('page'))) || 1);
+  state.size = validSize(params.get('size')) || storedSize() || DEFAULT_PAGE_SIZE;
+  if (validSize(params.get('size'))) storeSize(state.size);
   $('#search').value = state.query;
+  $('#page-size').value = String(state.size);
   try {
     try {
       state.assets = await loadIndex();
@@ -246,9 +313,15 @@ async function init() {
   }
 }
 
-$('#search').addEventListener('input', e => { state.query = e.target.value; state.shown = PAGE_SIZE; renderAssets(); });
-$('#sort').addEventListener('change', e => { state.sort = e.target.value; renderAssets(); });
-$('#show-more').addEventListener('click', () => { state.shown += PAGE_SIZE; renderAssets(); });
+$('#search').addEventListener('input', e => { state.query = e.target.value; resetPage(); renderAssets(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; resetPage(); renderAssets(); });
+$('#page-size').addEventListener('change', e => {
+  const first = (state.page - 1) * state.size;  // keep the first item of the page in view
+  state.size = validSize(e.target.value) || DEFAULT_PAGE_SIZE;
+  storeSize(state.size);
+  state.page = Math.floor(first / state.size) + 1;
+  renderAssets();
+});
 $('#tree-button').addEventListener('click', openTreeModal);
 $('#tree-close').addEventListener('click', closeTreeModal);
 $('#tree-copy').addEventListener('click', () => copyText($('#file-tree-output').value, $('#tree-copy')));
