@@ -1,4 +1,4 @@
-{"generator": "tools/extract/export_assets.py", "rulesetId": "stellaris-pc-4.6.0", "gameVersion": "Corona Borealis v4.6.0 (3d1a)", "count": 18720,"items":[
+{"generator": "tools/extract/export_assets.py", "rulesetId": "stellaris-pc-4.6.0", "gameVersion": "Corona Borealis v4.6.0 (3d1a)", "count": 18721,"items":[
 {"file":"achievements/1999_ad.png","category":"achievements","w":64,"h":64,"source":"gfx/interface/icons/achievements/1999_ad.dds","sprites":[]},
 {"file":"achievements/1999_ad_locked.png","category":"achievements","w":64,"h":64,"source":"gfx/interface/icons/achievements/1999_ad_locked.dds","sprites":[]},
 {"file":"achievements/a_hump_like_a_snow_hill.png","category":"achievements","w":64,"h":64,"source":"gfx/interface/icons/achievements/a_hump_like_a_snow_hill.dds","sprites":[]},
@@ -7768,6 +7768,7 @@
 {"file":"interface/event_window/event_stripes_1.png","category":"interface","w":450,"h":150,"source":"gfx/interface/event_window/event_stripes.dds","sprites":["GFX_event_stripes_1"],"gfx":["interface/eventwindow.gfx"]},
 {"file":"interface/event_window/event_stripes_mask.png","category":"interface","w":450,"h":150,"source":"gfx/interface/event_window/event_stripes_mask.dds","sprites":[]},
 {"file":"interface/event_window/event_stripes_texture.png","category":"interface","w":450,"h":150,"source":"gfx/interface/event_window/event_stripes_texture.dds","sprites":[]},
+{"file":"interface/exe_icon.png","category":"interface","w":48,"h":48,"source":"gfx/exe_icon.bmp","sprites":[]},
 {"file":"interface/federation/centralization_bg.png","category":"interface","w":854,"h":78,"source":"gfx/interface/federation/federation_centralization_bg.dds","sprites":["GFX_centralization_bg"],"gfx":["interface/federation_view.gfx"]},
 {"file":"interface/federation/centralization_locked_1.png","category":"interface","w":62,"h":22,"source":"gfx/interface/federation/federation_centralization_locked.dds","frame":1,"frames":4,"sprites":["GFX_centralization_locked"],"gfx":["interface/federation_view.gfx"]},
 {"file":"interface/federation/centralization_locked_2.png","category":"interface","w":62,"h":22,"source":"gfx/interface/federation/federation_centralization_locked.dds","frame":2,"frames":4,"sprites":[]},
